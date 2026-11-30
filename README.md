@@ -1,4 +1,7 @@
 # Object Detection + Distance Estimation for Robotics Navigation
+NAME: AVANTHIKA BINU
+G-mail:avanthikabinu@gmail.com
+
 
 > Fine-tuned YOLOv8 · Geometry-based Distance Estimation · Edge Optimization · Extra Credit: Epipolar, BEV, Optical Flow
 
