@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────
+#  Central Configuration — Robotics Nav Project
+# ─────────────────────────────────────────────
+
+# Dataset
+dataset:
+  root: "data/ahrv_dataset_v100"          # path to extracted AHRV zip
+  yolo_dir: "data/ahrv_yolo"              # auto-generated YOLO-format dir
+  classes: ["cone", "barrier", "sign", "beacon", "chevron", "delineator", "vehicle"]
+  num_classes: 7
+  image_size: 640
+
+# Training
+train:
+  model: "yolov8n.pt"                     # yolov8n / yolov8s / yolov8m
+  epochs: 50
+  batch_size: 16
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  patience: 20                            # early stopping
+  device: ""                              # auto-detect (cuda / cpu)
+  project: "runs/train"
+  name: "ahrv_yolov8"
+  save_period: 10
+  freeze_layers: 10                       # freeze first N backbone layers
+
+# Distance Estimation (geometry-based)
+distance:
+  focal_length_mm: 3.6                    # typical dashcam focal length
+  sensor_width_mm: 4.8
+  sensor_height_mm: 3.6
+  image_width_px: 1280
+  image_height_px: 720
+  # real-world heights (metres) for each class
+  real_heights:
+    cone: 0.75
+    barrier: 1.00
+    sign: 0.90
+    beacon: 0.60
+    chevron: 0.60
+    delineator: 1.00
+    vehicle: 1.50
+
+# Optimization
+optimization:
+  quantize_method: "dynamic"              # dynamic / static
+  prune_amount: 0.3                       # fraction of weights to prune
+  benchmark_runs: 100                     # inference iterations for FPS
+
+# Inference
+infer:
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  source: ""                              # image / video / 0 (webcam)
+  output_dir: "runs/infer"
+  show: false
